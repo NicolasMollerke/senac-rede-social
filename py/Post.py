@@ -3,5 +3,5 @@ class Post:
         self.id = id
         self.autor = autor
         self.data = data
-        self.curtidas = curtidas
+        self.curtidas = int(curtidas)
         self.texto = texto
