@@ -5,9 +5,6 @@ from Usuario import Usuario
 
 class RedeSocial:
     def __init__(self, usuarios, seguidores, posts):
-        total = len(usuarios) + 1
-
-
         self.usuarios_id = criar_indice(usuarios)
         self.tabela_usuarios = criar_hash(self.usuarios_id)
 
@@ -39,4 +36,19 @@ class RedeSocial:
             return final
 
         return None
+
+    def sugerir(self, nome, k):
+        user = self.buscar(nome)
+
+        if user is None:
+            return None
+
+        sugestoes = self.grafo.sugerir(str(user.id), k)
+
+        final = []
+
+        for s in sugestoes:
+            final.append((self.usuarios_id[int(s[1])], s[0]))
+
+        return final
 
