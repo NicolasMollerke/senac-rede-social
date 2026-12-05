@@ -17,3 +17,15 @@ class Usuario:
             f"Seguidores: {self.seguidores}\n"
             f"Posts:      {self.posts}"
         )
+
+    def engajamento(self):
+        """
+        
+        Função que calcula o engajamento de cada usuário.
+
+        Retorno:
+            int: resultado de seguidores × 2 + soma das curtidas dos seus posts
+        
+        """
+        return self.seguidores * 2 + self.curtidas
+
