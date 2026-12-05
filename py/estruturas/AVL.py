@@ -1,4 +1,4 @@
-from No import No
+from estruturas.No import No
 
 class AVL:
     def __init__(self):

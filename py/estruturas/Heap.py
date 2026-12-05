@@ -1,4 +1,15 @@
 class Heap:
+
+    """
+    
+    Heap de máximo implementada sobre uma lista simples.
+
+    Cada elemento é uma tupla (prioridade, item); o maior valor de
+    prioridade fica sempre na posição 0. Usada no SUGERIR, nos TOPs
+    e para ordenar os tamanhos das comunidades
+
+    """
+    
     def __init__(self):
         self.lista = []
 
