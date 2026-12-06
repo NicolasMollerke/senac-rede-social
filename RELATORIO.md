@@ -271,15 +271,8 @@ Em caso de erro, o programa mostra uma mensagem e termina com código de saída 
 ```
 > python py/main.py buscar @ana_moreira
 usuario: @ana_moreira | nome: Ana Moreira | cadastro: 2020-06-14 | segue: 10 | seguidores: 5 | posts: 8
-
-> echo %errorlevel%
-0
 ```
 
 ```
 > python py/main.py sugerir @ana_moreira abc
 Erro: k deve ser um número inteiro maior que zero (recebido: 'abc').
-
-> echo %errorlevel%
-1
-```
