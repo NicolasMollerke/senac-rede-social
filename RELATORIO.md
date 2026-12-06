@@ -48,17 +48,17 @@ py/
 
 ### 3.1 Tabela hash
 
-- Função de hash: polinomial com base 31, aplicada caractere a caractere, com `% tam` a cada passo. O 31 foi escolhido por se um número primo, ímpar e relativamente "grande" para a quantidade de dados, permitindo que se espalhem melhor pela Hash.
+- Função de hash: polinomial com base 31, aplicada caractere a caractere, com `% tam` a cada passo. O 31 foi escolhido por ser um número primo, ímpar e relativamente "grande" para a quantidade de dados, permitindo que se espalhem melhor pela Hash.
 - Tratamento de colisões: encadeamento separado (cada balde é uma lista de pares `[chave, lista de objetos]`).
 - Tamanho: começa com 8 baldes e dobra quando o fator de carga passa de 0,75 (re-hash de todas as chaves).
 
 ### 3.2 Índice de usuários por id
 
-Foi utilizada uma lista simples com os ids devido ao fato deles serem sequencias, permitindo assim uma busca em tempo constante e facilitando a implementação.
+Foi utilizada uma lista simples com os ids devido ao fato deles serem sequenciais, permitindo assim uma busca em tempo constante e facilitando a implementação.
 
 ### 3.3 Objetos Usuario e Post
 
-Inicialmente estava fazendo sem a utilização de objtos, porem estava enfrentando dificulades no tratamento de dados. A criação desse objetos facilitou o acesso aos seus atributos além de melhorar a organização do código.
+Inicialmente estava fazendo sem a utilização de objetos, porém estava enfrentando dificuldades no tratamento de dados. A criação desses objetos facilitou o acesso aos seus atributos além de melhorar a organização do código.
 
 ### 3.4 Representação do grafo
 
@@ -78,26 +78,24 @@ As sugestões seguem a ideia de "amigos de amigos": os candidatos são as pessoa
 
 - Fila implementada com lista + índice de frente.
 - Lista de visitados compartilhada entre as BFS.
-- Percorri os usuários ao invés dps grafos para que fosse possível contabilizar usuários isolados.
+- Percorri os usuários ao invés dos vértices do grafo para que fosse possível contabilizar usuários isolados.
 
 ### 3.7 Heap: máximo ou mínimo?
 
-Fiz a implementação de uma MaxHeap devido ao fato das funções no geral pedirem os resultados maiores (top seguidos, top curtidos) dessa forma o topo é sempre o maior elemento facilitando na remoção para a obtenção de resultados.
+Fiz a implementação de uma MaxHeap devido ao fato das funções no geral pedirem os resultados maiores (top seguidos, top curtidos) dessa forma o topo é sempre o maior elemento facilitando na remoção para a obtenção de resultados. A outra alternativa seria uma heap de mínimo limitada a k elementos: cada novo elemento é comparado com o topo (o menor dos k guardados) e o substitui se for maior. Essa abordagem custa O(n log k) e usa memória O(k), contra O(n log n) e memória O(n) da heap de máximo, mas exige uma lógica extra e a inversão do resultado no final, já que os elementos sairiam do menor para o maior.
 
 ### 3.8 AVL em vez de lista ordenada
 
-A utilização de uma AVL facilita a busca por intervalos devido a estrtura padrão de uma árvore binária. Por dividir os números entre maiores e menores ela possibilita uma busca otimizada sem a necessidade de percorre a estrutura inteira. Além disso a inserção de um elemento em uma lista ordenada tem custo O(n) enquanto na AVL O(log n), contribuindo para a otimização do sistema.
+A utilização de uma AVL facilita a busca por intervalos devido à estrutura padrão de uma árvore binária. Por dividir as datas entre maiores e menores ela possibilita uma busca otimizada sem a necessidade de percorrer a estrutura inteira. Além disso a inserção de um elemento em uma lista ordenada tem custo O(n) enquanto na AVL O(log n), contribuindo para a otimização do sistema.
 
 ### 3.9 Algoritmo de ordenação
 
-Utilizei o Merge Sort por ser um algoritmo que já tenho mais familiaridade além disso ele é mais constante que o Quick Sort por exemplo tendo em vista que possui uma copmplexidade O(n log n) em todos os casos enquanto o Quick Sort por exemplo pode chegar a O(n²).
+Utilizei o Merge Sort por ser um algoritmo que já tenho mais familiaridade além disso ele é mais constante que o Quick Sort por exemplo tendo em vista que possui uma complexidade O(n log n) em todos os casos enquanto o Quick Sort por exemplo pode chegar a O(n²).
 
 ---
 
 ## 4. Complexidade
 
-- **n**: número de elementos guardados na estrutura (chaves na tabela hash, elementos na heap ou itens a ordenar no Merge Sort). Neste trabalho, chega a 2.000 usuários ou 20.000 posts.
-- **m**: número de caracteres da chave usada na função de hash (os `@usuario` têm, em geral, menos de 25).
 - **V**: número de vértices do grafo (2.000 usuários).
 - **E**: número de arestas do grafo (15.000 conexões).
 - **d**: número de nós da AVL, ou seja, de datas distintas (669).
@@ -123,7 +121,7 @@ Utilizei o Merge Sort por ser um algoritmo que já tenho mais familiaridade alé
 
 ## 5. Testes feitos manualmente
 
-Todos os testes foram executados pela API (`python py/main.py ...`). Os casos de borda pedidos no enunciado estão marcados com "(borda)". Os códigos de saída foram conferidos com `echo $LASTEXITCODE` (PowerShell).
+Todos os testes foram executados pela API (`python py/main.py ...`).
 
 ### 5.1 BUSCAR
 
@@ -133,12 +131,8 @@ Todos os testes foram executados pela API (`python py/main.py ...`). Os casos de
 | (borda) `buscar @naoexiste` | `Erro: usuário '@naoexiste' não encontrado.` Código de saída 1. |
 
 ```
-$ python py/main.py buscar @ana_moreira
-@ana_moreira (Ana Moreira)
-Cadastro:   2020-06-14
-Segue:      10
-Seguidores: 5
-Posts:      8
+> python py/main.py buscar @ana_moreira
+usuario: @ana_moreira | nome: Ana Moreira | cadastro: 2020-06-14 | segue: 10 | seguidores: 5 | posts: 8
 ```
 
 ### 5.2 SUGERIR
@@ -147,17 +141,16 @@ Posts:      8
 |---|---|
 | `sugerir @ana_moreira 5` | 5 sugestões, de 5 a 2 conexões em comum (ver abaixo). |
 | (borda) `sugerir @ana_moreira 1000` (k maior que o número de candidatos) | Devolve apenas os 69 candidatos existentes, sem erro. |
-| (borda) `sugerir @mariana_gomes 5` (usuária isolada: segue 0, seguidores 0) | `Nenhuma sugestão para @mariana_gomes.` Código de saída 0. |
+| (borda) `sugerir @mariana_gomes 5` (usuária isolada: segue 0, seguidores 0) | `Nenhum resultado encontrado.` Código de saída 0. |
 | (borda) `sugerir @naoexiste 5` | `Erro: usuário '@naoexiste' não encontrado.` Código de saída 1. |
 
 ```
-$ python py/main.py sugerir @ana_moreira 5
-Sugestões para @ana_moreira (5):
-  1. @pedro_costa2             5 conexões em comum
-  2. @bruno_monteiro           3 conexões em comum
-  3. @carla_rodrigues4         2 conexões em comum
-  4. @rafael_freitas           2 conexões em comum
-  5. @felipe_ramos5            2 conexões em comum
+> python py/main.py sugerir @ana_moreira 5
+usuario: @pedro_costa2 | conexoes_em_comum: 5
+usuario: @bruno_monteiro | conexoes_em_comum: 3
+usuario: @carla_rodrigues4 | conexoes_em_comum: 2
+usuario: @rafael_freitas | conexoes_em_comum: 2
+usuario: @felipe_ramos5 | conexoes_em_comum: 2
 ```
 
 Observação: o enunciado não define desempate entre candidatos com a mesma contagem; nesses casos, a ordem depende da ordem de inserção na heap.
@@ -177,7 +170,7 @@ Observação: o enunciado não define desempate entre candidatos com a mesma con
 |---|---|
 | `posts-entre 2025-03-01 2025-03-31` | 922 posts, em ordem cronológica, começando em 2025-03-01. |
 | Um dia só (`posts-entre 2025-03-01 2025-03-01`) | 30 posts (confirma que as duas datas do intervalo são incluídas). |
-| (borda) intervalo sem posts (`posts-entre 2020-01-01 2020-12-31`) | `Posts encontrados: 0`. Código de saída 0. |
+| (borda) intervalo sem posts (`posts-entre 2020-01-01 2020-12-31`) | `posts_encontrados: 0`. Código de saída 0. |
 | (borda) datas invertidas (`posts-entre 2025-03-31 2025-03-01`) | `Erro: a data inicial é maior que a data final.` Código de saída 1. |
 | (borda) data mal formatada (`posts-entre 2025-3-1 2025-03-31`) | `Erro: data mal formatada '2025-3-1'. Use o formato AAAA-MM-DD.` Código de saída 1. |
 | Altura da árvore (balanceamento) | 11 para 669 datas distintas (log2 669 ≈ 9,4). Sem as rotações, inserindo datas em ordem, a árvore poderia chegar a altura 669. |
@@ -193,12 +186,12 @@ Observação: o enunciado não define desempate entre candidatos com a mesma con
 | (borda) `top-curtidos 50000` (k maior que o total) | Devolve os 20.000 posts, sem erro. |
 
 ```
-$ python py/main.py top-curtidos 5
-   1.  2988 curtidas  2025-06-16  @zeca_pinto               De jogo de fim viagem livro café bom árvore cansado estruturas
-   2.  1274 curtidas  2025-01-17  @ursula_martins           Sol café finalmente ontem sabe algoritmo ruim
-   3.   789 curtidas  2026-06-03  @renata_souza2            Dados viagem algoritmo academia
-   4.   747 curtidas  2025-10-04  @mateus_vieira            Fim treino código recomendo muito
-   5.   704 curtidas  2026-05-13  @henrique_teixeira3       Hoje algoritmo bug estudei academia heap sol ruim
+> python py/main.py top-curtidos 5
+curtidas: 2988 | data: 2025-06-16 | autor: @zeca_pinto | texto: De jogo de fim viagem livro café bom árvore cansado estruturas
+curtidas: 1274 | data: 2025-01-17 | autor: @ursula_martins | texto: Sol café finalmente ontem sabe algoritmo ruim
+curtidas: 789 | data: 2026-06-03 | autor: @renata_souza2 | texto: Dados viagem algoritmo academia
+curtidas: 747 | data: 2025-10-04 | autor: @mateus_vieira | texto: Fim treino código recomendo muito
+curtidas: 704 | data: 2026-05-13 | autor: @henrique_teixeira3 | texto: Hoje algoritmo bug estudei academia heap sol ruim
 ```
 
 ### 5.6 RANKING
@@ -207,39 +200,36 @@ $ python py/main.py top-curtidos 5
 |---|---|
 | 20 primeiros | Ver abaixo. O primeiro é @zeca_pinto, com engajamento 3012 (7 seguidores × 2 + 2998 curtidas). |
 | Desempate alfabético (mesmo engajamento) | @mariana_teixeira e @renata_pinto têm engajamento 458 e aparecem nessa ordem (posições 12 e 13), pois "m" vem antes de "r". O mesmo ocorre com @gabriela_nascimento e @pedro_costa2 (424, posições 16 e 17). |
-| Posição de um usuário informado | @ana_moreira está na posição 1138 de 2000, com engajamento 26. |
 
 ```
-$ python py/main.py ranking --limite 20 --usuario @ana_moreira
-   1. @zeca_pinto               engajamento 3012
-   2. @ursula_martins           engajamento 1301
-   3. @renata_souza2            engajamento 939
-   4. @mateus_vieira            engajamento 771
-   5. @henrique_teixeira3       engajamento 732
-   6. @andre_ferreira           engajamento 670
-   7. @joao_rocha               engajamento 653
-   8. @patricia_barbosa         engajamento 537
-   9. @rafael_rocha             engajamento 531
-  10. @eduarda_costa            engajamento 524
-  11. @henrique_araujo3         engajamento 475
-  12. @mariana_teixeira         engajamento 458
-  13. @renata_pinto             engajamento 458
-  14. @rafael_araujo2           engajamento 454
-  15. @renata_gomes             engajamento 441
-  16. @gabriela_nascimento      engajamento 424
-  17. @pedro_costa2             engajamento 424
-  18. @beatriz_mendes2          engajamento 411
-  19. @isabela_freitas3         engajamento 396
-  20. @zeca_cardoso4            engajamento 394
-
-@ana_moreira está na posição 1138 de 2000 (engajamento 26).
+> python py/main.py ranking
+posicao: 1 | usuario: @zeca_pinto | engajamento: 3012
+posicao: 2 | usuario: @ursula_martins | engajamento: 1301
+posicao: 3 | usuario: @renata_souza2 | engajamento: 939
+posicao: 4 | usuario: @mateus_vieira | engajamento: 771
+posicao: 5 | usuario: @henrique_teixeira3 | engajamento: 732
+posicao: 6 | usuario: @andre_ferreira | engajamento: 670
+posicao: 7 | usuario: @joao_rocha | engajamento: 653
+posicao: 8 | usuario: @patricia_barbosa | engajamento: 537
+posicao: 9 | usuario: @rafael_rocha | engajamento: 531
+posicao: 10 | usuario: @eduarda_costa | engajamento: 524
+posicao: 11 | usuario: @henrique_araujo3 | engajamento: 475
+posicao: 12 | usuario: @mariana_teixeira | engajamento: 458
+posicao: 13 | usuario: @renata_pinto | engajamento: 458
+posicao: 14 | usuario: @rafael_araujo2 | engajamento: 454
+posicao: 15 | usuario: @renata_gomes | engajamento: 441
+posicao: 16 | usuario: @gabriela_nascimento | engajamento: 424
+posicao: 17 | usuario: @pedro_costa2 | engajamento: 424
+posicao: 18 | usuario: @beatriz_mendes2 | engajamento: 411
+posicao: 19 | usuario: @isabela_freitas3 | engajamento: 396
+posicao: 20 | usuario: @zeca_cardoso4 | engajamento: 394
 ```
 
 ---
 
 ## 6. API de linha de comando (bônus)
 
-A API fica em `api.py` e é chamada pelo `main.py`. Ela apenas lê os argumentos, chama os métodos da `RedeSocial` e formata a saída (ver seção 2.4).
+A API fica em `api.py` e é chamada pelo `main.py`. Ela apenas lê os argumentos, chama os métodos da `RedeSocial` e formata a saída.
 
 ### 6.1 Comandos
 
@@ -251,12 +241,12 @@ A API fica em `api.py` e é chamada pelo `main.py`. Ela apenas lê os argumentos
 | `posts-entre` | `<data1> <data2>` (AAAA-MM-DD) | `python py/main.py posts-entre 2025-03-01 2025-03-31` |
 | `top-seguidos` | `<k>` | `python py/main.py top-seguidos 10` |
 | `top-curtidos` | `<k>` | `python py/main.py top-curtidos 10` |
-| `ranking` | `[--limite N]` (padrão 20), `[--usuario @usuario]` | `python py/main.py ranking --limite 20` |
+| `ranking` | `[--limite N]` (padrão 20) | `python py/main.py ranking --limite 20` |
 | `ajuda` | nenhum | `python py/main.py ajuda` |
 
 ### 6.2 Opção `--json`
 
-Pode ser usada com qualquer comando e troca a saída legível por JSON válido. Como `dict` é proibido, o JSON é montado como texto pelas funções `objeto_json` e `lista_json`, usando `json.dumps` apenas para escrever cada valor.
+Pode ser usada com qualquer comando e troca a saída legível por JSON válido. Como `dict` é proibido, o JSON é montado como texto pela função `mostrar`, a partir de listas de pares (campo, valor), usando `json.dumps` apenas para escrever cada valor com as aspas e os escapes corretos.
 
 ```
 > python py/main.py top-seguidos 3 --json
@@ -269,22 +259,18 @@ Em caso de erro, o programa mostra uma mensagem e termina com código de saída 
 
 | Situação | Exemplo | Mensagem |
 |---|---|---|
-| Parâmetro faltando | `buscar` | `Erro: uso: buscar <@usuario>` |
-| k não numérico | `sugerir @ana_moreira abc` | `Erro: o parâmetro k deve ser um número inteiro maior que zero (recebido: 'abc').` |
+| Parâmetro faltando | `buscar` | `Erro: comando ou parâmetros inválidos: buscar` + lista de comandos |
+| k não numérico | `sugerir @ana_moreira abc` | `Erro: k deve ser um número inteiro maior que zero (recebido: 'abc').` |
 | Data mal formatada | `posts-entre 2025-3-1 2025-03-31` | `Erro: data mal formatada '2025-3-1'. Use o formato AAAA-MM-DD.` |
 | Datas invertidas | `posts-entre 2025-03-31 2025-03-01` | `Erro: a data inicial é maior que a data final.` |
 | Usuário inexistente | `buscar @naoexiste` | `Erro: usuário '@naoexiste' não encontrado.` |
-| Comando inválido | `xpto` | `Erro: comando desconhecido 'xpto'.` + lista de comandos |
+| Comando inválido | `xpto` | `Erro: comando ou parâmetros inválidos: xpto` + lista de comandos |
 
 ### 6.4 Exemplos de execução
 
 ```
 > python py/main.py buscar @ana_moreira
-@ana_moreira (Ana Moreira)
-Cadastro:   2020-06-14
-Segue:      10
-Seguidores: 5
-Posts:      8
+usuario: @ana_moreira | nome: Ana Moreira | cadastro: 2020-06-14 | segue: 10 | seguidores: 5 | posts: 8
 
 > echo %errorlevel%
 0
@@ -292,7 +278,7 @@ Posts:      8
 
 ```
 > python py/main.py sugerir @ana_moreira abc
-Erro: o parâmetro k deve ser um número inteiro maior que zero (recebido: 'abc').
+Erro: k deve ser um número inteiro maior que zero (recebido: 'abc').
 
 > echo %errorlevel%
 1
