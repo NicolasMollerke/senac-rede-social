@@ -1,7 +1,20 @@
 from estruturas.No import No
 
 class AVL:
+    """
+    Árvore AVL de posts indexada pela data.
+
+    Cada nó representa uma data e guarda a lista de todos os posts
+    publicados nela. Após cada inserção, as alturas são atualizadas e,
+    se algum nó ficar desbalanceado (fator fora de [-1, 1]), são aplicadas
+    rotações, mantendo a altura da árvore em O(log d), sendo d o número
+    de datas distintas. Usada no comando POSTS_ENTRE.
+
+    """
+    
     def __init__(self):
+        """Cria uma árvore vazia (sem raiz)."""
+        
         self.raiz = None
 
     def altura(self, no): 
@@ -22,11 +35,32 @@ class AVL:
         return no.altura
 
     def atualizar_altura(self, no):
+        """
+        Recalcula a altura de um nó a partir das alturas dos filhos:
+        1 + a maior delas. Deve ser chamada sempre que os filhos do nó
+        mudarem (após uma inserção ou rotação).
+
+        Parâmetros:
+            no: nó cuja altura será atualizada
+        """
         maior = max(self.altura(no.filho_esq), self.altura(no.filho_dir))
 
         no.altura = 1 + maior
 
     def fator(self, no):
+        """
+        Calcula o fator de balanceamento do nó: altura da subárvore
+        esquerda menos altura da subárvore direita. Valores maiores que 1
+        indicam que o nó está pesado à esquerda; menores que -1, pesado à
+        direita.
+
+        Parâmetros:
+            no: nó a ser avaliado.
+
+        Retorno:
+            int: fator de balanceamento.
+
+        """
         return self.altura(no.filho_esq) - self.altura(no.filho_dir)
 
     def rotacao_direita(self, z):

@@ -1,5 +1,9 @@
 class MergeSort:
     """
+    Ordenação por intercalação (Merge Sort), baseada no algoritmo
+    apresentado na aula 3 de AED II e adaptada para receber a regra de
+    comparação como parâmetro.
+
     A regra de ordem é recebida no construtor, como uma função
     antes(a, b) que devolve True quando a deve ficar antes de b.
     Assim a mesma classe pode ordenar números, usuários ou posts por
@@ -8,7 +12,6 @@ class MergeSort:
 
     Complexidade: O(n log n) em todos os casos.
     """
-
     def __init__(self, antes=None):
         self.antes = antes
 

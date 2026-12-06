@@ -5,7 +5,7 @@ class Grafo:
 
     """
     
-    Grafo representado por lista de adjacência utilizando a TabelaHah própia. O objeto criado pode ser direcionado ou não.
+    Grafo representado por lista de adjacência utilizando a TabelaHash própia. O objeto criado pode ser direcionado ou não.
 
     """
     
@@ -16,11 +16,11 @@ class Grafo:
     def inserir_aresta(self, a, b):
         """
         
-        Insere um aresta no grafo com (origem, destino) e caso o grafo não seja direcionado adiciona a volta também (destino, origem).
+        Insere uma aresta no grafo com (origem, destino) e caso o grafo não seja direcionado adiciona a volta também (destino, origem).
 
         Parâmetros:
             a: vértice de origem.
-            b: vérice de destino.
+            b: vértice de destino.
         
         """
         
@@ -32,7 +32,7 @@ class Grafo:
     def obter_seguidos(self, id_usuario):
         """
         
-        Obtém os vizinhos do nó através da busca pela Tabela Hahs Adjacencias.
+        Obtém os vizinhos do nó através da busca pela Tabela Hash Adjacencias.
 
         Parâmetros:
             id_usuario: id do usuario a ser buscado na Hash.
@@ -60,7 +60,7 @@ class Grafo:
         Utiliza de uma Heap própria para colcar essa lista .
 
         Parâmetros:
-            usuario: @ do usuario que vai receber as sugestões em ordem decrescente
+            usuario: id do usuario que vai receber as sugestões em ordem decrescente
             k: número de contas que vão ser sugeridas.
 
         Retorno:
