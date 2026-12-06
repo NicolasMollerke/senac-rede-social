@@ -11,21 +11,7 @@ class Grafo:
     
     def __init__(self, direcionado=False):
         self.adjacencias = TabelaHash()
-        self.vertices = []
         self.direcionado = direcionado
-
-
-    def inserir_vertice(self, v):
-        """
-        Insere um vértice no grafo caso ele ainda não exista.
-
-        Parâmetros:
-            v: vértice a ser inserido.
-        
-        """
-
-        if v not in self.vertices:
-            self.vertices.append(v)
 
     def inserir_aresta(self, a, b):
         """
@@ -42,9 +28,6 @@ class Grafo:
 
         if not self.direcionado:
             self.adjacencias.inserir(b, a)
-
-        self.inserir_vertice(a)
-        self.inserir_vertice(b)
 
     def obter_seguidos(self, id_usuario):
         """
