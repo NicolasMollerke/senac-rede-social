@@ -1,7 +1,7 @@
 from estruturas.MergeSort import MergeSort
 from servicos import criar_hash, criar_grafo, criar_indice, criar_AVL
 from estruturas.Heap import Heap
-from py.models.Post import Post
+from models.Post import Post
 
 class RedeSocial:
     """

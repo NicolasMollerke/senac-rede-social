@@ -14,7 +14,7 @@ import json
 import sys
 
 import aedlib
-from py.models.RedeSocial import RedeSocial
+from models.RedeSocial import RedeSocial
 
 
 AJUDA = """Comandos disponíveis:
@@ -74,6 +74,8 @@ def mostrar(registros, usar_json):
             objetos.append("{" + ", ".join(campos) + "}")
         print("[" + ", ".join(objetos) + "]")
     else:
+        if len(registros) == 0:
+            print("Nenhum resultado encontrado.")
         for registro in registros:
             campos = []
             for campo, valor in registro:

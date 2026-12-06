@@ -7,8 +7,6 @@ crie suas próprias estruturas (hash, AVL, heap, grafo, ordenação)
 em quantos arquivos quiser dentro desta pasta.
 """
 import aedlib  # biblioteca base do projeto (obrigatória - não remova)
-from py.models.RedeSocial import RedeSocial
-from estruturas.MergeSort import MergeSort
 import api
 
 def main():

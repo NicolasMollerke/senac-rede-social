@@ -7,7 +7,7 @@ para que a classe RedeSocial apenas as combine.
 
 from estruturas.Hash import TabelaHash
 from estruturas.Grafo import Grafo
-from py.models.Usuario import Usuario
+from models.Usuario import Usuario
 from estruturas.AVL import AVL
 
 def criar_hash(usuarios_id):
